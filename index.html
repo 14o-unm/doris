@@ -2108,7 +2108,9 @@ window.__catCardPreloader={
 };
 function makeCoverLookup(name,extensions=imageExtensions){const it={status:'idle',src:null,callbacks:[]};return done=>{if(it.status==='found'||it.status==='missing'){done(it.src);return}it.callbacks.push(done);if(it.status==='loading')return;it.status='loading';let idx=0;const finish=src=>{it.src=src;it.status=src?'found':'missing';it.callbacks.splice(0).forEach(cb=>cb(src))};const next=()=>{if(idx>=extensions.length){finish(null);return}const src=`${name}.${extensions[idx++]}`;const probe=new Image();probe.onload=()=>finish(src);probe.onerror=next;probe.src=src};next()}}
 const mainCoverNames=Array.from({length:10},(_,i)=>`cardmain${num(i+1)}`);
-const mainCoverLookups=new Map(mainCoverNames.map(name=>[name,makeCoverLookup(name)]));
+/* V5.16.21.1: support mobile-friendly homepage images without altering cardXX logic. */
+const mainCoverExtensions=[...imageExtensions,'webp','WEBP'];
+const mainCoverLookups=new Map(mainCoverNames.map(name=>[name,makeCoverLookup(name,mainCoverExtensions)]));
 const lookupCardSign=makeCoverLookup('cardsign');
 /* V5.7: optional local decorative images; original illustrations remain the fallback. */
 const custom57Extensions=[...imageExtensions,'webp','svg','gif','WEBP','SVG','GIF'];
@@ -2124,30 +2126,51 @@ function hydrateCustom57(root=document){
   });
  });
 }
-/* V5.14：每次進入首頁僅選一張封面，預先完成圖片解碼後才顯示。 */
+/* V5.16.21.1: Mobile home-cover reliability.
+ * Only the ten cardmain images are touched; cardXX image loading stays unchanged.
+ * Never wait for Image.decode(): some Android browsers leave that promise pending
+ * although the image has already loaded and is paintable.
+ */
 let homeCoverOrder=[],welcome14CoverPromise=Promise.resolve(null),welcome14CoverVersion=0,welcome14CoverSrc=null;
-function welcome14Decode(src){
- return new Promise(resolve=>{
-  const img=new Image();let settled=false;
-  const done=value=>{if(settled)return;settled=true;img.onload=null;img.onerror=null;resolve(value)};
-  img.onload=()=>{if(typeof img.decode==='function')img.decode().then(()=>done(src),()=>done(src));else done(src)};
-  img.onerror=()=>done(null);
-  img.src=src;
-  if(img.complete&&img.naturalWidth)img.onload();
- });
-}
+let homeCoverStatus='idle',homeCoverLastError='';
 function resetHomeCover(){
  const order=shuffle(mainCoverNames),version=++welcome14CoverVersion;
- homeCoverOrder=order;welcome14CoverSrc=null;
+ homeCoverOrder=order;welcome14CoverSrc=null;homeCoverStatus='loading';homeCoverLastError='';
+ /* Probe at most two candidate covers in parallel. A missing first candidate
+    must not delay the entire mobile home screen behind dozens of 404 requests. */
  welcome14CoverPromise=new Promise(resolve=>{
-  let pos=0;
-  const next=()=>{if(pos>=order.length){resolve(null);return}
-   mainCoverLookups.get(order[pos++])(src=>src?resolve(src):next());
-  };next();
- }).then(src=>src?welcome14Decode(src):null).then(src=>{
-  if(version===welcome14CoverVersion)welcome14CoverSrc=src;
+  let cursor=0,active=0,settled=false;
+  const next=()=>{
+   while(!settled&&active<2&&cursor<order.length){
+    const name=order[cursor++];active++;
+    mainCoverLookups.get(name)(src=>{
+     active--;
+     if(settled)return;
+     if(src){settled=true;resolve(src);return}
+     if(cursor>=order.length&&active===0){settled=true;resolve(null);return}
+     next();
+    });
+   }
+  };
+  next();
+ }).then(src=>{
+  if(version===welcome14CoverVersion){
+   welcome14CoverSrc=src;
+   homeCoverStatus=src?'ready':'missing';
+   if(!src)homeCoverLastError='cardmain01～cardmain10 均無法載入（請檢查根目錄圖片檔名與格式）';
+  }
   return src;
- }).catch(()=>null);
+ }).catch(err=>{
+  if(version===welcome14CoverVersion){homeCoverStatus='error';homeCoverLastError=String(err)}
+  return null;
+ });
+ return welcome14CoverPromise;
+}
+function retryHomeCover(){
+ /* Clear only cover-image failures; do not touch mail, backups or card assets. */
+ for(const name of mainCoverNames)mainCoverLookups.set(name,makeCoverLookup(name,mainCoverExtensions));
+ resetHomeCover();
+ if(document.getElementById('hero-main-cover'))hydrateMainCover();
  return welcome14CoverPromise;
 }
 let welcome14HomePrewarmed=false;
@@ -2159,10 +2182,19 @@ function hydrateMainCover(){
   if(!src||!hero.isConnected||hero!==document.getElementById('hero-main-cover'))return;
   const img=hero.querySelector('.hero-main-image');if(!img)return;
   let shown=false;
-  const show=()=>{if(shown||!hero.isConnected||hero!==document.getElementById('hero-main-cover')||!img.naturalWidth)return;shown=true;hero.classList.add('has-main-image')};
-  img.onload=()=>{if(typeof img.decode==='function')img.decode().then(show,show);else show()};
-  img.onerror=()=>{hero.classList.remove('has-main-image')};
-  img.src=src;if(img.complete&&img.naturalWidth)img.onload();
+  const show=()=>{
+   if(shown||!hero.isConnected||hero!==document.getElementById('hero-main-cover')||!img.naturalWidth)return;
+   shown=true;hero.classList.add('has-main-image');homeCoverStatus='visible';homeCoverLastError='';
+  };
+  img.onload=show;  // Show immediately; don't block on decode().
+  img.onerror=()=>{
+   if(!hero.isConnected||hero!==document.getElementById('hero-main-cover'))return;
+   hero.classList.remove('has-main-image');homeCoverStatus='display-error';
+   homeCoverLastError=`圖片可以預先找到，但顯示失敗：${src}`;
+  };
+  img.decoding='async';
+  img.src=src;
+  if(img.complete&&img.naturalWidth)show();
  });
  if(sign)lookupCardSign(src=>{if(!src||!sign.isConnected||sign!==document.getElementById('hero-card-sign'))return;
   sign.onload=()=>sign.isConnected&&sign.classList.add('is-visible');
@@ -2170,6 +2202,17 @@ function hydrateMainCover(){
   sign.src=src;if(sign.complete&&sign.naturalWidth)sign.classList.add('is-visible');
  });
 }
+/* Read-only status and a manual retry for debugging on devices. */
+window.__catHomeCoverQA={
+ info:()=>({status:homeCoverStatus,selected:welcome14CoverSrc,
+  tried:homeCoverOrder.slice(),error:homeCoverLastError,
+  loaded:!!document.getElementById('hero-main-cover')?.classList.contains('has-main-image'),
+  online:navigator.onLine}),
+ retry:retryHomeCover
+};
+window.addEventListener('online',()=>{
+ if(homeCoverStatus==='missing'||homeCoverStatus==='error'||homeCoverStatus==='display-error')retryHomeCover();
+});
 function hydrateCardImages(root=document){
  root.querySelectorAll('.art[data-card-id]').forEach(el=>{
   if(el.dataset.imageBound==='1')return;
