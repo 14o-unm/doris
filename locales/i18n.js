@@ -1,13 +1,18 @@
-/* Norwegian Cat Oracle V5.17.5.1 | compatible i18n core
+/* Norwegian Cat Oracle V5.17.6 | compatible i18n core
  * Stable IDs; no translation of user-authored content; no external translation API.
  * English translations are explicitly curated JSON files. Missing templates fall back to zh-TW.
  */
 (()=>{
  'use strict';
- const KEY='NorwegianCat_Language_v5170';
+ const KEY='NorwegianCat_Language_v5170'; // Shared with the standalone install page.
  const valid=lang=>lang==='zh-TW'||lang==='en';
  let saved=''; try{saved=localStorage.getItem(KEY)||''}catch(_){}
- let current=valid(saved)?saved:/^en\b/i.test(navigator.language||'')?'en':'zh-TW';
+ let launchLanguage='';
+ try{launchLanguage=new URL(location.href).searchParams.get('lang')||''}catch(_){}
+ let current=valid(launchLanguage)?launchLanguage:(valid(saved)?saved:/^en\b/i.test(navigator.language||'')?'en':'zh-TW');
+ if(valid(launchLanguage)){try{localStorage.setItem(KEY,current)}catch(_){}}
+ // Keep the language in the install handoff URL for iOS homescreen installation;
+ // a Preferences change keeps the query up to date so it never pins a stale language.
  let ui={},cards={},mail={},files={},systemEn={},systemZh={},stableEn={},stableZh={},legacyMap={},readyResolved=false,languageRefresh=false;
  const common={
   '偏好設定':'Preferences','窗台可以換顏色，也可以有一點聲音。':'You can change the colors of this little windowsill, and add a touch of sound.',
@@ -162,6 +167,7 @@
    if(!valid(next)||next===current)return false;
    current=next;
    try{localStorage.setItem(KEY,current)}catch(_){}
+   try{const url=new URL(location.href);if(url.searchParams.has('lang')){url.searchParams.set('lang',current);history.replaceState(history.state,'',url.pathname+url.search+url.hash)}}catch(_){}
    document.documentElement.lang=current;
    try{window.ui56NewRound?.()}catch(_){}
    try{window.ui58ApplyPageInfo?.()}catch(_){}
