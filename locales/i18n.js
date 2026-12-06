@@ -1,4 +1,4 @@
-/* Norwegian Cat Oracle V5.17.5 | i18n core
+/* Norwegian Cat Oracle V5.17.5.1 | compatible i18n core
  * Stable IDs; no translation of user-authored content; no external translation API.
  * English translations are explicitly curated JSON files. Missing templates fall back to zh-TW.
  */
