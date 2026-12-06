@@ -1,4 +1,4 @@
-/* Norwegian Cat Oracle V5.17.3 | i18n core
+/* Norwegian Cat Oracle V5.17.5 | i18n core
  * Stable IDs; no translation of user-authored content; no external translation API.
  * English translations are explicitly curated JSON files. Missing templates fall back to zh-TW.
  */
@@ -8,7 +8,7 @@
  const valid=lang=>lang==='zh-TW'||lang==='en';
  let saved=''; try{saved=localStorage.getItem(KEY)||''}catch(_){}
  let current=valid(saved)?saved:/^en\b/i.test(navigator.language||'')?'en':'zh-TW';
- let ui={},cards={},mail={},files={},readyResolved=false,languageRefresh=false;
+ let ui={},cards={},mail={},files={},systemEn={},systemZh={},stableEn={},stableZh={},legacyMap={},readyResolved=false,languageRefresh=false;
  const common={
   '偏好設定':'Preferences','窗台可以換顏色，也可以有一點聲音。':'You can change the colors of this little windowsill, and add a touch of sound.',
   '喜歡安靜的時候，本喵也懂。':'When you prefer quiet, the cat understands.',
@@ -66,8 +66,23 @@
  const api={
   get current(){return current},get renderingLanguage(){return languageRefresh},valid,
   get ready(){return ready},
-  info(){return {language:current,loaded:readyResolved,uiFields:Object.values(ui).reduce((n,s)=>n+Object.keys(s).length,0),cards:Object.keys(cards).length,mailTemplates:Object.keys(mail).length,resources:files}},
-  uiValue(section,key){if(current!=='en')return null;const val=ui[section]?.[key];return typeof val==='string'?val:Array.isArray(val)&&val.length?val:null},
+  get supported(){return ['zh-TW','en']},
+  has(namespace,key,locale=current){return typeof (locale==='en'?systemEn:systemZh)[namespace]?.[key]==='string'},
+  stableKey(section,legacyKey){return legacyMap[section]?.[legacyKey]||null},
+  info(){return {language:current,loaded:readyResolved,uiFields:Object.values(ui).reduce((n,s)=>n+Object.keys(s).length,0),cards:Object.keys(cards).length,mailTemplates:Object.keys(mail).length,resources:files,stableUI:{zh:Object.keys(stableZh).length,en:Object.keys(stableEn).length}}},
+  uiValue(section,key){
+   if(current!=='en')return null;
+   const stableId=legacyMap[section]?.[key];
+   const val=(stableId&&Object.prototype.hasOwnProperty.call(stableEn,stableId))?stableEn[stableId]:ui[section]?.[key];
+   return typeof val==='string'?val:Array.isArray(val)&&val.length?val:null;
+  },
+  uiText(stableId,zh='',params={}){
+   const dict=current==='en'?stableEn:stableZh;
+   const template=Object.prototype.hasOwnProperty.call(dict,stableId)?dict[stableId]:
+    (Object.prototype.hasOwnProperty.call(stableZh,stableId)?stableZh[stableId]:zh);
+   if(typeof template!=='string')return zh;
+   return template.replace(/\{([A-Za-z0-9_]+)\}/g,(match,name)=>Object.prototype.hasOwnProperty.call(params,name)?String(params[name]):match);
+  },
   card(id,field){
    if(current!=='en')return null;
    if(field==='keys'){
@@ -77,6 +92,25 @@
    return sanitizeText(cards[String(id)]?.[field]);
   },
   groupName(zh){if(current!=='en')return zh;return ({'行動與姿態':'Actions & Postures','情緒與神態':'Feelings & Expressions','關係與互動':'Relationships & Connection','徵兆與日常物件':'Signs & Everyday Objects','直覺與命運轉折':'Intuition & Turning Points','時間、節奏與安定':'Time, Rhythm & Rest','秘境系列':'Secret Realm'})[zh]||zh},
+  // Shared, stable display keys. Player records and IDs are never translated.
+  t(namespace,key,zh='',params={}){
+   const dictionary=(current==='en'?systemEn:systemZh)[namespace]||{};
+   const value=dictionary[key];
+   const backup=systemZh[namespace]?.[key];
+   const template=typeof value==='string'?value:typeof backup==='string'?backup:String(zh??'');
+   return template.replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g,(whole,name)=>Object.prototype.hasOwnProperty.call(params,name)?String(params[name]):whole);
+  },
+  achievement(item){
+   const fallback={title:item?.title||'',description:item?.description||''};
+   const localized=(current==='en'?systemEn:systemZh).achievements?.[item?.id];
+   return localized&&typeof localized.title==='string'&&typeof localized.description==='string'?localized:fallback;
+  },
+  error(error,kind='generic'){
+   const reason=String(error?.message||error||'');
+   if(current!=='en')return reason;
+   const type=/儲存|資料庫|quota|storage|indexeddb/i.test(reason)?'storage':kind;
+   return systemEn.errors?.[type]||systemEn.errors?.generic||'Could not complete this action.';
+  },
   lookupMail(templateKey){const val=mail[templateKey];return val&&sanitizeText(val.title)&&sanitizeText(val.body)?{title:val.title,body:val.body}:null},
   snapshotMail(templateKey,title,body){
    const item={'zh-TW':{title:String(title),body:String(body)}};
@@ -137,6 +171,8 @@
    // Rendering replaces the select node; restore keyboard focus inside Preferences.
    if(pickerHadFocus){try{document.querySelector('[data-cat-language]')?.focus({preventScroll:true})}catch(_){}}
    try{window.__catMailReceiveAPI?.rerender?.()}catch(_){}
+   try{window.__catStars?.refreshView?.()}catch(_){}
+   try{window.__catAudio?.refreshStatus?.()}catch(_){}
    for(const overlay of (document.querySelectorAll?.('.catcontact-overlay,.modal-overlay,.catmail-overlay,.catbackup-overlay')||[]))api.translateDOM(overlay);
    document.dispatchEvent(new CustomEvent('cat-language-changed',{detail:{language:current}}));
    return true;
@@ -149,15 +185,23 @@
  });
  // Parallel loading: failed translations never interrupt the canonical Chinese game.
  const ready=Promise.all([
-  getJSON('locales/en/ui.json'),getJSON('locales/en/cards.json'),getJSON('locales/en/mail.json')
- ]).then(([a,b,c])=>{
+  getJSON('locales/en/ui.json'),getJSON('locales/en/cards.json'),getJSON('locales/en/mail.json'),
+  getJSON('locales/en/system.json'),getJSON('locales/zh-TW/system.json'),
+  getJSON('locales/en/ui_stable.json'),getJSON('locales/zh-TW/ui_stable.json'),getJSON('locales/legacy_ui_map.json')
+ ]).then(([a,b,c,d,e,f,g,h])=>{
   if(a?.locale==='en'&&a.sections&&typeof a.sections==='object')ui=a.sections;
   if(b?.locale==='en'&&b.cards&&typeof b.cards==='object')cards=b.cards;
   if(c?.locale==='en'&&c.templates&&typeof c.templates==='object')mail=c.templates;
-  files={ui:!!a,cards:!!b,mail:!!c};readyResolved=true;
+  if(d?.locale==='en'&&d.namespaces&&typeof d.namespaces==='object')systemEn=d.namespaces;
+  if(e?.locale==='zh-TW'&&e.namespaces&&typeof e.namespaces==='object')systemZh=e.namespaces;
+  if(f?.locale==='en'&&f.entries&&typeof f.entries==='object')stableEn=f.entries;
+  if(g?.locale==='zh-TW'&&g.entries&&typeof g.entries==='object')stableZh=g.entries;
+  if(h?.map&&typeof h.map==='object')legacyMap=h.map;
+  files={ui:!!a,cards:!!b,mail:!!c,systemEn:!!d,systemZh:!!e,stableEn:!!f,stableZh:!!g,legacyMap:!!h};readyResolved=true;
   if(current==='en'){
-   try{languageRefresh=true;window.ui56NewRound?.();window.ui58ApplyPageInfo?.();window.render?.();window.__catMailReceiveAPI?.rerender?.()}catch(e){console.warn('[Cat i18n] Could not refresh localized view',e)}finally{languageRefresh=false}
+   try{languageRefresh=true;window.ui56NewRound?.();window.ui58ApplyPageInfo?.();window.render?.();window.__catMailReceiveAPI?.rerender?.();window.__catStars?.refreshView?.()}catch(e){console.warn('[Cat i18n] Could not refresh localized view',e)}finally{languageRefresh=false}
   }
+  document.dispatchEvent(new CustomEvent('cat-i18n-resources-ready',{detail:{language:current}}));
  }).catch(e=>{console.warn('[Cat i18n] Language resources unavailable',e);readyResolved=true});
  const css=document.createElement('style');
  css.id='cat-language-style';
