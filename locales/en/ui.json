@@ -13,7 +13,7 @@
       "封面右下角標誌": "Card cover emblem",
       "開始洗牌按鈕": "Shuffle the cards ✦",
       "收藏室入口": "♡ Mood Jar",
-      "牌卡只是象徵性的自我探索工具，不替他人代言，也不": "These cards are symbols for reflection. They cannot speak for others or replace facts, practical judgment or professional advice.",
+      "牌卡只是象徵性的自我探索工具，不替他人代言，也不": "Cards are a tool for reflection. They do not replace reliable information or practical judgment.",
       "⋆˚✦ THE CAT KNOWS ✦˚⋆": "⋆˚✦ THE CAT KNOWS ✦˚⋆"
     },
     "牌圖與品牌": {
@@ -34,8 +34,8 @@
       "返回首頁": "Back home",
       "關閉視窗": "Close window",
       "✦ 典藏圖鑑": "✦ Card Collection",
-      "請輸入四位數字": "Enter a four-digit code",
-      "四位數密碼": "Four-digit code",
+      "請輸入四位數字": "Enter a four-digit meow code",
+      "四位數密碼": "Four-digit meow code",
       "確認": "Confirm",
       "翻閱貓咪圖鑑": "Explore the cat cards",
       "卡牌完整牌義": "Full card meaning",
@@ -65,7 +65,7 @@
       "操作說明": "Touch a scattered card to move it to your selection.",
       "已選擇": "Selected",
       "/ 〔變數〕 張": "/ {1}",
-      "〔變數〕 個固定格位的散牌桌，可選擇正面或背面朝": "A spread of {1} fixed card positions, face-up or face-down",
+      "〔變數〕 個固定格位的散牌桌，可選擇正面或背面朝": "A spread of {1} fixed card positions. Choose any card, whether its face is visible or hidden.",
       "喵～卡牌選好了，可以翻牌囉！": "Meow! Your cards are chosen. Time to turn them over!",
       "已選滿卡牌，可點擊上方已選的牌取消": "All slots filled. Tap a selected card above to return it.",
       "已重新洗牌 ✦": "Cards shuffled ✦",
@@ -81,7 +81,7 @@
       "三張牌・直覺牽引": "Three-card intuition",
       "（最多 3 題）": "(up to three questions)",
       "補充提示": "Share a little context to make the guidance more relevant.",
-      "回答提示": "Choose what feels closest to your situation, or skip if none fit.",
+      "回答提示": "Choose the answer closest to what you want to explore. If none fit, you can skip.",
       "返回選牌": "Back to cards",
       "上一題": "Previous",
       "下一題": "Next",
@@ -90,7 +90,7 @@
       "標題": "The cat would like to know a little more",
       "開場說明": "Take it easy. Choose the answer that feels right.",
       "第 〔變數〕 / 〔變數〕 題〔變數〕": "Question {1} of {2}{3}",
-      "不確定／這些都不符合，略過這題": "Not sure / none of these · Skip",
+      "不確定／這些都不符合，略過這題": "Not sure / None of these · Skip",
       "⋆˚ THE CAT ASKS ⋆˚": "⋆˚ THE CAT ASKS ⋆˚"
     },
     "貓貓祕典": {
@@ -118,17 +118,17 @@
       "✧ 局勢弧線 ・ 〔變數〕": "✧ Story arc · {1}",
       "悄悄話區標題": "✦ A Quiet Word from the Cat",
       "複製按鈕": "Copy reading",
-      "重新抽牌按鈕": "Draw again ✦",
+      "重新抽牌按鈕": "Back to the Beginning ✦",
       "✦　貓貓祕典": "✦ Cat Oracle Notes",
-      "聲明第一行": "This reading offers ideas for reflection, not objective predictions.",
-      "聲明第二行": "For important choices, consider the facts and seek qualified advice.",
+      "聲明第一行": "This reading is not an objective assessment.",
+      "聲明第二行": "For important decisions, seek qualified advice.",
       "挪威貓貓直覺神諭卡｜〔變數〕": "Norwegian Cat Oracle | {1}",
       "主題：〔變數〕": "Topic: {1}",
       "探索方向：〔變數〕": "Focus: {1}",
       "重點：〔變數〕": "Main idea: {1}",
       "局勢弧線・〔變數〕": "Story arc · {1}",
       "本喵的悄悄話：〔變數〕": "A quiet word from the cat: {1}",
-      "本解讀僅供自我探索，不推定他人想法，也不取代客觀": "This reading supports self-reflection. It does not assert other people’s thoughts or replace reliable information or professional advice.",
+      "本解讀僅供自我探索，不推定他人想法，也不取代客觀": "This reading is not an objective assessment. For important decisions, seek qualified advice.",
       "占卜解讀已複製": "Reading copied",
       "無法自動複製，請長按文字複製": "Could not copy automatically. Touch and hold to copy.",
       "✧ YOUR CAT ORACLE ✧": "✧ YOUR CAT ORACLE ✧"
@@ -148,7 +148,7 @@
       "編輯心情罐頭": "Edit mood jar entry",
       "✦ 心情罐頭": "✦ Mood Jar",
       "把這段回憶再整理一下": "Take another look at this memory",
-      "餵貓貓一個心情罐頭吧！": "Leave a little story for the cat!",
+      "餵貓貓一個心情罐頭吧！": "Give the cat a little Mood Jar treat!",
       "今天想送貓貓什麼故事？": "What would you like to tell the cat today?",
       "原本的收藏日期會保留。": "The original date will be kept.",
       "最近三天，有什麼特別的經驗，或是想記住的事情？": "Was there a moment from the last three days you want to remember?",
@@ -171,9 +171,9 @@
       "收藏室簡介": "No need to write every day. Keep only the moments you want to remember.",
       "＋ 送出心情罐頭": "＋ Add to my mood jar",
       "正在翻閱收藏……": "Looking through memories…",
-      "收藏備份": "Back up your memories",
-      "匯出備份": "Export backup",
-      "匯入備份": "Import backup",
+      "收藏備份": "Complete Collection Backup",
+      "匯出備份": "Export Full Backup",
+      "匯入備份": "Import Full Backup",
       "今日祕典已解鎖": "Oracle notes unlocked today",
       "今天尚未送出罐頭": "No jar entry yet today",
       "收藏 〔變數〕 個罐頭": "{1} saved jar entries",
@@ -201,8 +201,8 @@
       "未能保存：": "Unable to save: ",
       "文字仍保留，請再試一次。": " Your writing is still here. Please try again.",
       "心情罐頭已保存，請重新點擊貓貓祕典或收藏室。": "Mood jar saved. Open the cat notes or your mood jar again.",
-      "建議固定使用同一個瀏覽器。換手機、清除網站資料或": "Game data stays in this browser. Export a complete backup before changing devices, reinstalling or clearing site data.",
-      "備份為未加密的 JSON，請妥善保存。匯入會合併": "The backup includes mood entries and cat letters. The JSON file is not encrypted. Keep it safe; importing merges records instead of deleting them.",
+      "建議固定使用同一個瀏覽器。換手機、清除網站資料或": "Your game data is stored in this browser. Export a Full Backup before switching devices, reinstalling, or clearing site data.",
+      "備份為未加密的 JSON，請妥善保存。匯入會合併": "Includes Mood Jar entries and Cat Mail. The JSON is not encrypted; keep it safe. Importing merges records without deleting existing data.",
       "目前無法讀取收藏，請確認瀏覽器允許本機儲存。": "Could not read the saved entries. Check the browser’s local storage permissions.",
       "備份超過 20 MB": "Backup exceeds 20 MB",
       "匯入完成：新增 〔變數〕 筆，更新 〔變數〕 筆": "Import complete: {1} added, {2} updated",
@@ -321,7 +321,7 @@
       "啟示牌": "Insight card"
     },
     "網頁資訊": {
-      "瀏覽器標題": "Norwegian Cat Oracle | V5.17.4",
+      "瀏覽器標題": "Norwegian Cat Oracle | V5.17.5 Localization Core",
       "網頁描述": "A gentle cat oracle for reflection and fresh perspectives, in Traditional Chinese and English."
     },
     "功能選單": {
@@ -333,8 +333,8 @@
       "星光紀念冊": "Starlight Keepsakes",
       "星光碎片": "Starlight Keepsakes",
       "偏好設定": "Preferences",
-      "貓咪信箱說明": "Read the cat’s occasional letters or write to the developer.",
-      "星光碎片說明": "Small keepsakes from your time with the cat.",
+      "貓咪信箱說明": "Receive occasional letters from the Norwegian Cat, or write to the creator.",
+      "星光碎片說明": "Little keepsakes that appear naturally as you spend time with the cat. Unfinished stories stay out of sight.",
       "偏好設定說明": "Choose a color theme, sound and language.",
       "功能規劃中": "This corner is still being prepared. Nothing will be stored yet.",
       "返回首頁": "Home"
@@ -381,86 +381,191 @@
     },
     "隨機文案": {
       "首頁簡介": [
-        "A small cat, a different way to look at your day.",
-        "Follow a cat’s little gestures toward a fresh perspective.",
-        "Come as you are. The cards can wait for your curiosity."
+        "Let a cat's everyday gestures offer you another way to see things.",
+        "Find a gentler view of the world in a cat's unhurried ways.",
+        "Stretch and tilt your head like a cat. A new angle might make a worry feel a little lighter!",
+        "Follow the cat's keen instincts and ordinary adventures to open another window onto whatever is troubling you."
       ],
       "首頁雙標籤": [
-        "A QUESTION ／ A CARD SPREAD"
+        "Choose a topic ／ Choose a card spread",
+        "What is on your mind? ／ Pick your cards",
+        "Choose something to chat about ／ Draw some cards",
+        "Ask what is on your heart ／ Set out your spread"
       ],
       "洗牌轉場": [
-        "The cat is quietly shuffling the cards…"
+        "The cat is gently turning the pages.",
+        "Little paws are stepping across the cards as the cat makes a choice.",
+        "The cat is softly nudging the cards around…",
+        "With a quiet purr, the story is opening one page at a time…",
+        "Just a moment. The cat has closed its eyes to think."
       ],
       "風之呢喃提示": [
-        "What you notice and what you do not know can both be part of the choice."
+        "You can choose what you see, or what remains a mystery.",
+        "Look at the faces or follow your feelings. Every choice may offer a different perspective.",
+        "The cards you can see and the ones you cannot may both speak to your intuition. Choose freely.",
+        "Reach out to whichever feels right! Every card holds a tiny gift from the cat.",
+        "Whoosh! The cards you just saw have hidden themselves again!",
+        "I only gave my tail a little flick. How did the whole table change?",
+        "Meow? Still curious about another possibility?",
+        "The wind is under no obligation to show you your favorites every time!",
+        "Which cards will show their faces this time? Even I am curious!"
       ],
       "翻牌轉場": [
-        "Let the cards wake up slowly…"
+        "Let the cards wake up slowly.",
+        "A gentle message is gradually coming into focus.",
+        "A picture of your inner world is taking shape.",
+        "The cat is slowly opening its eyes."
       ],
       "轉場呼吸提示": [
-        "Breathe slowly. Your intuition can take its time."
+        "Breathe slowly. Give your intuition a little time.",
+        "Take one deep breath and leave the noise outside.",
+        "Breathe as easily as a cat basking in sunshine.",
+        "Slow your breathing and wait for intuition to come a little closer.",
+        "Between breaths, intuition settles as softly as a strand of cat fur."
       ],
       "解讀前轉場": [
-        "Let the little clues become a story…"
+        "Weaving little whispers into a story.",
+        "The cat's murmurs are becoming a gentle bit of guidance.",
+        "The Norwegian Cat is tilting its head to think.",
+        "Gathering scattered starlight and small sparks of inspiration."
       ],
       "結果大標題": [
-        "A Message from the Norwegian Cat"
+        "An Intuitive Message from the Norwegian Cat",
+        "A Whisper from the Norwegian Cat",
+        "Meow! Here is what the cat wanted to tell you.",
+        "A Little Cat-Inspired Thought in Your Palm"
       ],
       "再次抽牌轉場": [
-        "Every visit is a fresh beginning."
+        "Every return can be a fresh beginning.",
+        "Whenever you come back, a little light will be waiting for you.",
+        "Stretch, then off we go again! You are welcome back for a little cat time anytime.",
+        "Take what you have noticed with you. Every new start can teach you something."
       ],
       "深層邀請標題": [
-        "Another card is calling…"
+        "Another card is calling to you…",
+        "Meow? Is that card beside you giving a little shiver?",
+        "A quiet clue is waiting to be discovered…",
+        "A tiny glimmer is flickering among the cards…"
       ],
       "深層邀請內文": [
-        "Hmm… the cat spotted another little secret. Would you like to explore one more layer?"
+        "Oh? This card is hiding one more secret. My whiskers just twitched. Would you like to follow your intuition a little deeper?",
+        "Hmm? There may be something the card has not quite said yet. The cat gently taps your hand. Would you like to draw another card for a closer look?",
+        "Meow? My ears suddenly perked up! There may be a small secret underneath this card. Shall we dig just a little deeper?",
+        "Oh! A flicker of light at the edge of the card seems to invite you farther into the story. Want to follow the cat's paw prints and see?"
       ],
       "第二次抽牌轉場": [
-        "Follow another glimmer of starlight…"
+        "Follow another thread of starlight.",
+        "Come wander somewhere else with the cat.",
+        "Look for the next tiny glimmer of inspiration.",
+        "Step around another corner of your thoughts."
       ],
       "風之呢喃止風": [
-        "The cat has closed the window for now."
+        "The cat has closed the window.",
+        "The cat has shut the door very firmly.",
+        "The cat has unplugged the electric fan.",
+        "Oops! The cat stepped on the air-conditioner remote and turned it off."
       ]
     },
     "動態問候・時段": {
       "深夜": [
-        "You are still awake? So am I, making my rounds.",
-        "It is very late. There is room for you by the window."
+        "It's past midnight. Still awake? I happen to be patrolling my kingdom too.",
+        "It's {hour} o'clock already! Do humans have their own late-night zoomies?",
+        "The night is so deep that even the world outside the window has gone quiet. Want me to keep a little worry safe for you?",
+        "Meow… Can't sleep? I won't rush you. We can watch the moon together for a while.",
+        "Knocking at my door this late? Did you find a tiny secret?",
+        "I just finished chasing a butterfly in my dreams. What thoughts are keeping you awake?",
+        "The world is so quiet after midnight, you can even hear my paws on the floor.",
+        "While the humans are asleep, I've secretly saved you the coziest spot by the window.",
+        "Meow? Of course there's a cat awake at this hour, ready to listen to you.",
+        "The human clock says {hour} o'clock, but my night-vision eyes are still shining!"
       ],
       "清晨": [
-        "Good morning! I have only just finished stretching.",
-        "Morning is here. Did you hear the birds?"
+        "Good morning! You're up early. I've only just finished my stretches.",
+        "It's dawn. Are the little birds outside already getting ready for a meeting?",
+        "Early-rising cats check their food bowls first. What would an early-rising human like to talk about?",
+        "I opened my eyes and there you were. Not a bad start to the morning!",
+        "Good morning! Put yesterday's worries aside for a moment and take the first step with a paw.",
+        "I've already started my morning inspection, looking for the coziest corner of the house.",
+        "You're awake this early? Give me a moment for a very big yawn.",
+        "Meow! A new day. Even the dust on the windowsill feels like a discovery.",
+        "I'm still a little sleepy, but my ears are ready for a story.",
+        "My first purr of the morning is for you, arriving to say hello."
       ],
       "上午": [
-        "Good morning! I have checked the windowsill. Now, what is your story?",
-        "Hello! The day has barely begun."
+        "Good morning! I've finished checking the windowsill. Now it's time to hear your story.",
+        "The morning is well underway. I feel like curling up somewhere new to watch the world.",
+        "Meow! What little worry would you like to lay out and look at today?",
+        "I just found a toy under the sofa. Perhaps you've discovered something new too?",
+        "A perfect time of day for a yawn, followed by some very serious curiosity.",
+        "Good morning. The birds outside have a new topic. I'd like to hear yours too.",
+        "Morning cats have plenty of energy… until we feel like sleeping again. Hehe.",
+        "Follow my tail. Let's see what clues today has in store.",
+        "I've washed my face properly. Is your story ready too?",
+        "Meow! I have a little time between naps. Shall we chat?"
       ],
       "中午": [
-        "Good afternoon! Have you eaten? I am considering another nap.",
-        "Lunchtime already? Time for a little rest."
+        "Good afternoon! Have you eaten? I'm considering a third nap.",
+        "Lunchtime! Let's make sure the human food bowl has been taken care of too.",
+        "It's noon. I'd like to find a comfortable place for a stretch.",
+        "Meow! With a full tummy, even worries feel easier to talk through slowly.",
+        "I heard a can open and almost forgot I came here to listen to you.",
+        "Hello! We've made it through half the day. Come take a little break with me.",
+        "It's midday! Humans need lunch, and I need to claim a sunny windowsill.",
+        "I hereby declare that lunchtime stories may be heard between yawns.",
+        "Even if you only have a few minutes at noon, that's enough for one small thought.",
+        "Meow… Before my nap, tell me a little secret."
       ],
       "下午": [
-        "Hello, afternoon wanderer! My whiskers are still sleepy.",
-        "Good afternoon. The sunlight looks very comfortable."
+        "Good afternoon! I just woke up, and my whiskers are still a little messy.",
+        "Afternoon is a fine time to change positions. From what angle shall we look at things today?",
+        "Meow. Cats know a thing or two about slowing down in the afternoon.",
+        "I've just woken from a cozy dream and would love to hear your story.",
+        "It's afternoon already! Stretch a little. Maybe that worry will look different.",
+        "I've inspected today's windowsill three times. Still a lovely view.",
+        "The afternoon is quiet in just the right way. Let's talk without rushing to a conclusion.",
+        "Meow. Come sit here; I'll share a little patch of imaginary sunshine.",
+        "I've curled my tail neatly around me. I'm ready for your next thought.",
+        "The afternoon cat is grooming its fur. You can untangle your thoughts just as slowly."
       ],
       "晚上": [
-        "Good evening! Was today a long one?",
-        "Welcome back. I saved you a quiet corner."
+        "Good evening! After a busy day, is there a story you'd like to tell me quietly?",
+        "Meow! The sky is getting dark, but my eyes are only growing brighter.",
+        "Night is falling, and the cat's adventures are just beginning.",
+        "Too early to say goodnight? Then let's talk about one little thing on your mind.",
+        "The human is home at last! I've been waiting to hear about your day.",
+        "The evening lights are on, and there's a spot by the window saved for you.",
+        "Meow! I've finished my dinner. Now I'm free to be your audience.",
+        "Evening has a way of making the quiet thoughts of the day appear.",
+        "My daily patrol is over. Where would you like to begin today?",
+        "There's still a little time before bed. Tell me what's on your mind."
       ],
       "夜晚": [
-        "The night is getting deeper, and my eyes are getting brighter.",
-        "It is late. You can talk or simply sit beside me."
+        "The night is deepening, but my eyes are growing brighter.",
+        "You're visiting this late? What little ripples are moving through your thoughts today?",
+        "Meow! Just when it's time for bed, I most enjoy watching the window.",
+        "The world has grown quiet at night. Stories can be told softly too.",
+        "Are you yawning yet? I can listen and knead my blanket at the same time.",
+        "I've kneaded the blanket until it's soft. There's a corner saved for you.",
+        "A cat's purr sounds especially comforting at this hour, don't you think?",
+        "If there's one thing you can't set down today, you can tell me about it.",
+        "The lights outside are going dark one by one, but I can still lend you my ears.",
+        "It's late. We can talk, or simply sit here quietly together."
       ]
     },
     "首頁迎賓": {
       "主訊息": [
-        "The cat is arranging the cards with tiny paws…",
-        "Shh… a little cat story is almost ready.",
-        "Give me a moment to tuck my tail away!"
+        "I'm straightening the cards with my little paws…",
+        "Shh… A mysterious cat story is about to begin.",
+        "Just a moment. I'm still getting my tail out of the way!",
+        "Purr… The starlight is slowly gathering.",
+        "The cat is preparing a mysterious little gift for today.",
+        "Let me dust off the cards with my paws first…"
       ],
       "副訊息": [
-        "A small surprise is getting ready for you ✦",
-        "One moment. I am fetching the cover card."
+        "Getting a little surprise ready for your very first look ✦",
+        "No hurry. I'm getting the cover card ready.",
+        "Little paws are stepping lightly across the starlight.",
+        "Purr… We'll be looking at cards together soon."
       ]
     }
   }
